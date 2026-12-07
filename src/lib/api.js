@@ -243,3 +243,48 @@ export async function cancelRide(rideId) {
   if (error) throw error;
   if (!data?.length) throw new Error(`rides(${rideId}) yangilanmadi`);
 }
+
+// ------------------------------------------------------------------ admin bilan yozishma
+
+export function parseSupportMessage(row) {
+  return {
+    id: row.id,
+    userId: row.user_id,
+    fromAdmin: row.sender === 'admin',
+    body: row.body,
+    createdAt: new Date(row.created_at),
+    readAt: row.read_at ? new Date(row.read_at) : null,
+  };
+}
+
+export async function fetchSupportMessages(uid) {
+  const { data, error } = await supabase
+    .from(Tables.supportMessages)
+    .select('*')
+    .eq('user_id', uid)
+    .order('created_at', { ascending: true })
+    .limit(500);
+  if (error) throw error;
+  return data;
+}
+
+export async function sendSupportMessage(uid, body) {
+  const { data, error } = await supabase
+    .from(Tables.supportMessages)
+    .insert({ user_id: uid, sender: 'user', body: body.trim() })
+    .select()
+    .single();
+  if (error) throw error;
+  return parseSupportMessage(data);
+}
+
+/** Admin javoblarini "o'qildi" deb belgilaydi. */
+export async function markSupportRead(uid) {
+  const { error } = await supabase
+    .from(Tables.supportMessages)
+    .update({ read_at: new Date().toISOString() })
+    .eq('user_id', uid)
+    .eq('sender', 'admin')
+    .is('read_at', null);
+  if (error) throw error;
+}

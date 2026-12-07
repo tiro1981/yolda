@@ -1,9 +1,11 @@
 // "Profil" bo'limi (haydovchi va yo'lovchi uchun umumiy): ism, telefon, rol, chiqish;
 // haydovchida qo'shimcha — yetkazib qo'yish narxi va mashina.
 import { useState } from 'react';
-import { Banknote, LogOut, Pencil, Phone, Plus } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Banknote, ChevronRight, LogOut, MessageCircle, Pencil, Phone, Plus } from 'lucide-react';
 import { AvatarCircle, Card, PillButton, Sheet, TextInput } from '../components/ui.jsx';
 import { PriceConfig } from '../config.js';
+import { useSupportMessages } from '../hooks/data.js';
 import { setDriverPrice } from '../lib/api.js';
 import { digitsOnly, prettyPhone, priceSum } from '../lib/format.js';
 import { usePresence } from '../state/presence.jsx';
@@ -69,6 +71,8 @@ function PriceSheet({ uid, initial, onClose }) {
 export default function ProfileScreen() {
   const { profile, role, uid, contactPhone, signOut } = useSession();
   const presence = usePresence();
+  const navigate = useNavigate();
+  const { unread } = useSupportMessages();
   const [priceOpen, setPriceOpen] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const driver = role === 'driver' ? profile : null;
@@ -130,6 +134,17 @@ export default function ProfileScreen() {
           </Card>
         </>
       )}
+      <Card tone="dark" onClick={() => navigate(`/${role === 'driver' ? 'driver' : 'passenger'}/support`)}>
+        <div className="row gap-sm">
+          <MessageCircle size={24} className="text-accent" />
+          <div className="grow" style={{ minWidth: 0 }}>
+            <div className="section on-dark">{S.supportTitle}</div>
+            <span className="caption">{unread > 0 ? `${unread} ta ${S.supportNewReply}` : S.supportCardHint}</span>
+          </div>
+          {unread > 0 && <span className="count-badge">{unread}</span>}
+          <ChevronRight size={22} className="muted" />
+        </div>
+      </Card>
       <div style={{ height: 8 }} />
       <PillButton label={S.signOut} icon={LogOut} variant="light" loading={leaving} onClick={leave} />
       <Sheet open={priceOpen} light onClose={() => setPriceOpen(false)}>

@@ -48,6 +48,7 @@ export const Tables = {
   orders: 'orders',
   orderContacts: 'order_contacts',
   rides: 'rides',
+  supportMessages: 'support_messages',
 };
 
 export const StorageKeys = {
@@ -85,3 +86,7 @@ export const RidesConfig = {
 };
 
 export const SPLASH_MIN_MS = 900;
+
+export const SupportConfig = {
+  maxLength: 1000,
+};

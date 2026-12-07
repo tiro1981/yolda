@@ -18,6 +18,7 @@ import DriverDetailsScreen from './screens/DriverDetailsScreen.jsx';
 import PassengerOrdersScreen from './screens/PassengerOrdersScreen.jsx';
 import OrderFormScreen from './screens/OrderFormScreen.jsx';
 import ProfileScreen from './screens/ProfileScreen.jsx';
+import SupportScreen from './screens/SupportScreen.jsx';
 
 const TARGET = {
   loading: '/splash',
@@ -95,6 +96,8 @@ export default function App() {
                   <Route path="/driver/ride-new" element={<RideFormScreen />} />
                   <Route path="/passenger/order-new" element={<OrderFormScreen />} />
                   <Route path="/passenger/driver/:uid" element={<DriverDetailsScreen />} />
+                  <Route path="/driver/support" element={<SupportScreen />} />
+                  <Route path="/passenger/support" element={<SupportScreen />} />
                   <Route element={<TabShell base="/driver" />}>
                     <Route path="/driver" element={<DriverHomeScreen />} />
                     <Route path="/driver/orders" element={<DriverOrdersScreen />} />

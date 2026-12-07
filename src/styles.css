@@ -1350,3 +1350,141 @@ button.tile:hover {
 main.scroll > * {
   flex-shrink: 0;
 }
+
+/* ---------------------------------------------------------------- adminga xabar */
+.count-badge {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+.support__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+  padding: var(--screen-h) var(--screen-h) var(--sm);
+}
+.support__head .caption {
+  margin-top: 2px;
+}
+.support__list {
+  flex: 1;
+  min-height: 0;
+  padding: var(--xs) var(--screen-h) var(--md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--xs);
+}
+.support-empty {
+  margin: auto;
+  max-width: 280px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--xs);
+  color: var(--muted);
+}
+.support-empty .section {
+  color: var(--text);
+}
+.support-item {
+  display: flex;
+  flex-direction: column;
+}
+.support-day {
+  align-self: center;
+  margin: var(--sm) 0 var(--xs);
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.bubble {
+  max-width: 82%;
+  padding: 10px 14px 8px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bubble--me {
+  align-self: flex-end;
+  background: var(--dark);
+  color: var(--on-dark);
+  border-bottom-right-radius: 6px;
+}
+.bubble--admin {
+  align-self: flex-start;
+  background: var(--accent);
+  color: var(--dark);
+  border-bottom-left-radius: 6px;
+}
+.bubble__who {
+  font-size: 12px;
+  font-weight: 700;
+}
+.bubble__text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.bubble__meta {
+  align-self: flex-end;
+  font-size: 11px;
+  opacity: 0.6;
+}
+.support__composer {
+  padding: var(--sm) var(--screen-h) calc(var(--sm) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--surface);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--xs);
+}
+.support__row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--xs);
+}
+.support__input {
+  flex: 1;
+  resize: none;
+  min-height: 48px;
+  max-height: 140px;
+  padding: 13px 16px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  field-sizing: content;
+}
+.support__input:focus {
+  outline: 2px solid var(--dark);
+}
+.support__send {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dark);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.support__send:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

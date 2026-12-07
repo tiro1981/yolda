@@ -2,6 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MapConfig, NearbyConfig, OrdersConfig, RidesConfig, Tables } from '../config.js';
 import {
+  fetchSupportMessages,
+  parseSupportMessage,
   fetchOrderContact,
   isOrderActive,
   parseDriverLocation,
@@ -223,4 +225,22 @@ export function useOrderContact(orderId, acceptedAt) {
     };
   }, [orderId, stamp]);
   return contact;
+}
+
+/** Joriy foydalanuvchining admin bilan yozishmasi (eskidan yangiga) va o'qilmagan javoblar soni. */
+export function useSupportMessages() {
+  const { uid } = useSession();
+  const live = useLiveRows({
+    table: Tables.supportMessages,
+    key: `support-${uid}`,
+    filter: uid ? `user_id=eq.${uid}` : undefined,
+    enabled: !!uid,
+    load: () => fetchSupportMessages(uid),
+  });
+  const messages = useMemo(
+    () => (live.rows ? live.rows.map(parseSupportMessage).sort((a, b) => a.createdAt - b.createdAt) : null),
+    [live.rows],
+  );
+  const unread = messages ? messages.filter((m) => m.fromAdmin && !m.readAt).length : 0;
+  return { messages, unread, error: live.error, loading: live.loading, reload: live.reload };
 }
