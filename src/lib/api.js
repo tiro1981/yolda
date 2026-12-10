@@ -262,7 +262,7 @@ export async function fetchSupportMessages(uid) {
     .from(Tables.supportMessages)
     .select('*')
     .eq('user_id', uid)
-    .order('created_at', { ascending: true })
+    .order('created_at', { ascending: false }) // chegaradan oshsa eng so'nggilari qolsin
     .limit(500);
   if (error) throw error;
   return data;
