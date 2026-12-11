@@ -15,6 +15,11 @@ const ICONS = {
   driver: svg(
     '<path d="M10 2h4"/><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/>',
   ),
+  // lucide: user, hand
+  passenger: svg('<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
+  order: svg(
+    '<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+  ),
   start: svg('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/>'),
   finish: svg('<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>'),
 };
@@ -88,7 +93,7 @@ function Controller({ center, zoom, fitPoints, padTop, padBottom, onTap, locateR
 
 /**
  * @param {{lat:number,lng:number}} center
- * @param {Array<{id,position,title?,subtitle?,kind?}>} markers
+ * @param {Array<{id,position,title?,subtitle?,kind?,onClick?}>} markers
  */
 export default function AppMap({
   center,
@@ -135,7 +140,12 @@ export default function AppMap({
         )}
         {myLocation && <Marker position={ll(myLocation)} icon={selfIcon} interactive={false} />}
         {markers.map((m) => (
-          <Marker key={m.id} position={ll(m.position)} icon={markerIcon(m.kind || 'driver')}>
+          <Marker
+            key={m.id}
+            position={ll(m.position)}
+            icon={markerIcon(m.kind || 'driver')}
+            eventHandlers={m.onClick ? { click: m.onClick } : undefined}
+          >
             {m.title && (
               <Tooltip direction="top" offset={[0, -18]}>
                 <strong>{m.title}</strong>

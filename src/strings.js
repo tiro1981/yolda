@@ -121,7 +121,6 @@ export const S = {
   errPlateInvalid: "Davlat raqamini to'liq kiriting",
   saveProfile: 'Saqlash',
 
-  driverHomeGreeting: 'Salom,',
   passengerHomeGreeting: 'Xush kelibsiz!',
   signOut: 'Chiqish',
 
@@ -146,6 +145,37 @@ export const S = {
   yourCar: 'Mashinangiz',
   backgroundHint:
     "Faol rejimda shu sahifa ochiq tursin — joylashuvingiz yo'lovchilarga shu orqali yuboriladi.",
+
+  meterTitle: 'Taksometr',
+  meterCardHint: "Yurilgan yo'l va narxni hisoblaydi",
+  meterReady: 'Safarga tayyor',
+  meterSearching: 'GPS aniqlanmoqda…',
+  meterWeak: "GPS signali zaif — masofa qo'shilmayapti",
+  meterRunning: 'Safar davom etmoqda',
+  meterDone: 'Safar yakunlandi',
+  meterDistance: "Yurilgan yo'l",
+  meterTime: 'Safar vaqti',
+  meterRate: '1 km narxi',
+  meterRateBody: 'Safar narxi shu asosda hisoblanadi.',
+  meterRateHint: 'Masalan, 3 000',
+  meterStart: 'Safarni boshlash',
+  meterFinish: 'Yakunlash',
+  meterNew: 'Yangi safar',
+  meterFinishTitle: 'Safarni yakunlaysizmi?',
+  meterFinishBody: "Masofa va narx hisobi to'xtaydi.",
+  meterContinue: 'Davom etish',
+  meterHint: "Safar davomida ilova ochiq va ekran yoniq tursin — aks holda brauzer GPS'ni to'xtatadi.",
+
+  mapOpen: "Xaritani to'liq ekranda ochish",
+  mapPassengersTitle: "Yaqin atrofdagi yo'lovchilar",
+  mapOrdersSuffix: 'ta buyurtma',
+  mapPassengersSuffix: "ta yo'lovchi",
+  mapLoadError: "Yo'lovchilar ro'yxati to'liq yuklanmadi.",
+
+  shareOff: "Joylashuvimni ko'rsatish",
+  shareOn: "Haydovchilar sizni ko'rmoqda",
+  shareStarted: 'Yaqin atrofdagi haydovchilar endi joylashuvingizni xaritada ko\'radi.',
+  shareError: "Joylashuvni ko'rsatib bo'lmadi. Qayta urinib ko'ring.",
 
   nearbyTitle: 'Yaqin atrofda',
   nearbyCountSuffix: 'ta faol haydovchi',

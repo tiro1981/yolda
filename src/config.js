@@ -49,11 +49,15 @@ export const Tables = {
   orderContacts: 'order_contacts',
   rides: 'rides',
   supportMessages: 'support_messages',
+  passengerLocations: 'passenger_locations',
 };
 
 export const StorageKeys = {
   selectedRole: 'faol.selected_role',
   contactPhone: 'faol.contact_phone',
+  ratePerKm: 'faol.rate_per_km',
+  meterTrip: 'faol.meter_trip',
+  shareLocation: 'faol.share_location',
 };
 
 export const PhoneConfig = { countryCode: '+998', localDigits: 9 };
@@ -66,6 +70,14 @@ export const DriverProfileConfig = {
 };
 
 export const PriceConfig = { maxDigits: 7 };
+
+/** Taksometr: GPS xatolarini saralash chegaralari. */
+export const MeterConfig = {
+  maxAccuracyMeters: 50,
+  minStepMeters: 15,
+  maxSpeedKmh: 180,
+  geoOptions: { enableHighAccuracy: true, maximumAge: 0, timeout: 20_000 },
+};
 
 export const OrdersConfig = {
   openMaxAgeMs: 2 * 60 * 60 * 1000,

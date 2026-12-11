@@ -1,12 +1,13 @@
 // Yo'lovchi "Asosiy" bo'limi: to'liq ekran xarita + pastki qora panelda radius va yaqin haydovchilar ro'yxati.
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CarTaxiFront, Route as RouteIcon } from 'lucide-react';
+import { CarTaxiFront, Eye, Route as RouteIcon, X } from 'lucide-react';
 import AppMap from '../components/AppMap.jsx';
-import { EmptyStateCard, LoadingView, PillButton, RadiusSelector } from '../components/ui.jsx';
+import { EmptyStateCard, LoadingView, PillButton, PulsingDot, RadiusSelector, Spinner } from '../components/ui.jsx';
 import { MapConfig, NearbyConfig } from '../config.js';
 import { useNearbyDrivers } from '../hooks/data.js';
 import { priceSum } from '../lib/format.js';
+import { useSharing } from '../state/sharing.jsx';
 import { S } from '../strings.js';
 
 function DriverTile({ item, onClick }) {
@@ -37,6 +38,23 @@ function DriverTile({ item, onClick }) {
         </span>
         {d.price != null && <span className="caption on-dark">{priceSum(d.price)}</span>}
       </span>
+    </button>
+  );
+}
+
+/** Joylashuvni haydovchilarga ko'rsatishni yoqish/o'chirish. */
+function ShareToggle() {
+  const { wanted, live, toggle } = useSharing();
+  return (
+    <button
+      type="button"
+      className={`share-toggle${live ? ' is-on' : ''}`}
+      aria-pressed={wanted}
+      onClick={toggle}
+    >
+      {live ? <PulsingDot color="var(--dark)" /> : wanted ? <Spinner dark size={18} /> : <Eye size={20} />}
+      <span>{live ? S.shareOn : wanted ? S.driverStartingCaption : S.shareOff}</span>
+      {wanted && <X size={18} aria-label={S.goOffline} />}
     </button>
   );
 }
@@ -85,6 +103,7 @@ export default function PassengerHomeScreen() {
       />
       <div className="map-top pad">
         <span className="greeting-pill section">{S.passengerHomeGreeting}</span>
+        <ShareToggle />
       </div>
       <section className="drivers-sheet" style={{ height: `${sheet * 100}%` }}>
         <div

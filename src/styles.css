@@ -1082,6 +1082,9 @@ button.tile:hover {
   color: var(--dark);
   background: var(--accent);
 }
+.map-marker--passenger {
+  background: #ffffff;
+}
 .map-marker--start {
   background: #ffffff;
 }
@@ -1112,6 +1115,28 @@ button.tile:hover {
   overflow: hidden;
   flex-shrink: 0;
   isolation: isolate;
+  position: relative;
+}
+.mini-map__open {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  border-radius: inherit;
+}
+.mini-map__open:focus-visible {
+  outline-offset: -4px;
+}
+.mini-map__open span {
+  position: absolute;
+  top: var(--md);
+  right: var(--md);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--text);
 }
 
 .full-map {
@@ -1139,6 +1164,34 @@ button.tile:hover {
   padding: var(--sm) var(--lg);
   border-radius: 999px;
   background: var(--bg);
+}
+
+.share-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--xs);
+  width: fit-content;
+  min-height: 44px;
+  margin-top: var(--xs);
+  padding: 0 var(--md);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 600;
+}
+.share-toggle.is-on {
+  background: var(--accent);
+}
+
+.map-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 600;
+  padding: var(--lg) var(--screen-h) calc(var(--lg) + env(safe-area-inset-bottom));
+  background: var(--dark);
+  border-radius: var(--r-card-lg) var(--r-card-lg) 0 0;
 }
 
 .search {

@@ -2,15 +2,19 @@
 import { Navigate, Outlet, Route, Routes, useLocation as useRouterLocation, useNavigate } from 'react-router-dom';
 import { Home, ReceiptText, User } from 'lucide-react';
 import { LocationProvider } from './state/location.jsx';
+import { MeterProvider } from './state/meter.jsx';
 import { PresenceProvider } from './state/presence.jsx';
 import { SessionProvider, useSession } from './state/session.jsx';
+import { SharingProvider } from './state/sharing.jsx';
 import { ToastProvider } from './state/toast.jsx';
 import { S } from './strings.js';
 import SplashScreen from './screens/SplashScreen.jsx';
 import RoleSelectScreen from './screens/RoleSelectScreen.jsx';
 import DriverProfileFormScreen from './screens/DriverProfileFormScreen.jsx';
+import DriverMapScreen from './screens/DriverMapScreen.jsx';
 import DriverHomeScreen from './screens/DriverHomeScreen.jsx';
 import RoutePickerScreen from './screens/RoutePickerScreen.jsx';
+import MeterScreen from './screens/MeterScreen.jsx';
 import RideFormScreen from './screens/RideFormScreen.jsx';
 import DriverOrdersScreen from './screens/DriverOrdersScreen.jsx';
 import PassengerHomeScreen from './screens/PassengerHomeScreen.jsx';
@@ -86,32 +90,38 @@ export default function App() {
       <SessionProvider>
         <LocationProvider>
           <PresenceProvider>
-            <div className="phone-frame">
-              <Routes>
-                <Route element={<Gate />}>
-                  <Route path="/splash" element={<SplashScreen />} />
-                  <Route path="/role" element={<RoleSelectScreen />} />
-                  <Route path="/driver-profile" element={<DriverProfileFormScreen />} />
-                  <Route path="/driver/route" element={<RoutePickerScreen />} />
-                  <Route path="/driver/ride-new" element={<RideFormScreen />} />
-                  <Route path="/passenger/order-new" element={<OrderFormScreen />} />
-                  <Route path="/passenger/driver/:uid" element={<DriverDetailsScreen />} />
-                  <Route path="/driver/support" element={<SupportScreen />} />
-                  <Route path="/passenger/support" element={<SupportScreen />} />
-                  <Route element={<TabShell base="/driver" />}>
-                    <Route path="/driver" element={<DriverHomeScreen />} />
-                    <Route path="/driver/orders" element={<DriverOrdersScreen />} />
-                    <Route path="/driver/account" element={<ProfileScreen />} />
-                  </Route>
-                  <Route element={<TabShell base="/passenger" />}>
-                    <Route path="/passenger" element={<PassengerHomeScreen />} />
-                    <Route path="/passenger/orders" element={<PassengerOrdersScreen />} />
-                    <Route path="/passenger/account" element={<ProfileScreen />} />
-                  </Route>
-                  <Route path="*" element={<Navigate to="/splash" replace />} />
-                </Route>
-              </Routes>
-            </div>
+            <SharingProvider>
+              <MeterProvider>
+                <div className="phone-frame">
+                  <Routes>
+                    <Route element={<Gate />}>
+                      <Route path="/splash" element={<SplashScreen />} />
+                      <Route path="/role" element={<RoleSelectScreen />} />
+                      <Route path="/driver-profile" element={<DriverProfileFormScreen />} />
+                      <Route path="/driver/route" element={<RoutePickerScreen />} />
+                      <Route path="/driver/map" element={<DriverMapScreen />} />
+                      <Route path="/driver/meter" element={<MeterScreen />} />
+                      <Route path="/driver/ride-new" element={<RideFormScreen />} />
+                      <Route path="/passenger/order-new" element={<OrderFormScreen />} />
+                      <Route path="/passenger/driver/:uid" element={<DriverDetailsScreen />} />
+                      <Route path="/driver/support" element={<SupportScreen />} />
+                      <Route path="/passenger/support" element={<SupportScreen />} />
+                      <Route element={<TabShell base="/driver" />}>
+                        <Route path="/driver" element={<DriverHomeScreen />} />
+                        <Route path="/driver/orders" element={<DriverOrdersScreen />} />
+                        <Route path="/driver/account" element={<ProfileScreen />} />
+                      </Route>
+                      <Route element={<TabShell base="/passenger" />}>
+                        <Route path="/passenger" element={<PassengerHomeScreen />} />
+                        <Route path="/passenger/orders" element={<PassengerOrdersScreen />} />
+                        <Route path="/passenger/account" element={<ProfileScreen />} />
+                      </Route>
+                      <Route path="*" element={<Navigate to="/splash" replace />} />
+                    </Route>
+                  </Routes>
+                </div>
+              </MeterProvider>
+            </SharingProvider>
           </PresenceProvider>
         </LocationProvider>
       </SessionProvider>

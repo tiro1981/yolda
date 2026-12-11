@@ -110,6 +110,27 @@ export async function upsertProfile(values) {
   if (error) throw error;
 }
 
+// ================================================================ yo'lovchi joylashuvi
+export function parsePassengerLocation(row) {
+  return {
+    uid: row.id,
+    position: { lat: Number(row.lat), lng: Number(row.lng) },
+    updatedAt: date(row.updated_at),
+  };
+}
+
+export async function savePassengerLocation(uid, pos) {
+  const { error } = await supabase
+    .from(Tables.passengerLocations)
+    .upsert({ id: uid, lat: pos.lat, lng: pos.lng });
+  if (error) throw error;
+}
+
+export async function deletePassengerLocation(uid) {
+  const { error } = await supabase.from(Tables.passengerLocations).delete().eq('id', uid);
+  if (error) throw error;
+}
+
 // ================================================================ orders
 const parseOrderDriver = (raw, uid) =>
   raw && typeof raw === 'object' && uid

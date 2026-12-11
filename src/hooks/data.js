@@ -8,6 +8,7 @@ import {
   isOrderActive,
   parseDriverLocation,
   parseOrder,
+  parsePassengerLocation,
   parseRide,
 } from '../lib/api.js';
 import { distanceKm, distanceMeters, etaMinutes } from '../lib/format.js';
@@ -33,6 +34,17 @@ function useQueryCenter(position) {
   return center;
 }
 
+/** So'rovni markaz atrofidagi (radiusKm) to'rtburchak bilan cheklaydi. */
+function withinBox(query, center, radiusKm) {
+  const latD = radiusKm / 111.32;
+  const lngD = radiusKm / (111.32 * Math.cos((center.lat * Math.PI) / 180));
+  return query
+    .gte('lat', center.lat - latD)
+    .lte('lat', center.lat + latD)
+    .gte('lng', center.lng - lngD)
+    .lte('lng', center.lng + lngD);
+}
+
 /** Yo'lovchi atrofidagi faol haydovchilar (masofa bo'yicha, "arvoh"larsiz). */
 export function useNearbyDrivers(radiusKm) {
   const location = useLocation();
@@ -44,16 +56,11 @@ export function useNearbyDrivers(radiusKm) {
     key: center ? `${center.lat.toFixed(4)},${center.lng.toFixed(4)},${radiusKm}` : 'none',
     enabled: !!center,
     load: async () => {
-      const latD = radiusKm / 111.32;
-      const lngD = radiusKm / (111.32 * Math.cos((center.lat * Math.PI) / 180));
-      const { data, error } = await supabase
-        .from(Tables.drivers)
-        .select()
-        .eq('is_online', true)
-        .gte('lat', center.lat - latD)
-        .lte('lat', center.lat + latD)
-        .gte('lng', center.lng - lngD)
-        .lte('lng', center.lng + lngD);
+      const { data, error } = await withinBox(
+        supabase.from(Tables.drivers).select().eq('is_online', true),
+        center,
+        radiusKm,
+      );
       if (error) throw error;
       return data;
     },
@@ -81,6 +88,39 @@ export function useNearbyDrivers(radiusKm) {
     loading: drivers == null && !location.error && !live.error,
     location,
   };
+}
+
+/** Haydovchi uchun radius ichida joylashuvini ko'rsatayotgan yo'lovchilar ("arvoh"larsiz). */
+export function useNearbyPassengers(radiusKm) {
+  const location = useLocation();
+  const center = useQueryCenter(location.position);
+  const now = useNow(15_000);
+  const live = useLiveRows({
+    table: Tables.passengerLocations,
+    key: center ? `${center.lat.toFixed(4)},${center.lng.toFixed(4)},${radiusKm}` : 'none',
+    enabled: !!center,
+    load: async () => {
+      const { data, error } = await withinBox(
+        supabase.from(Tables.passengerLocations).select(),
+        center,
+        radiusKm,
+      );
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const from = location.position;
+  const passengers = useMemo(() => {
+    if (!from || !live.rows) return null;
+    return live.rows
+      .map(parsePassengerLocation)
+      .filter((p) => p.updatedAt && now - p.updatedAt <= NearbyConfig.ghostThresholdMs)
+      .map((p) => ({ ...p, distanceKm: distanceKm(from, p.position) }))
+      .filter((p) => p.distanceKm <= radiusKm);
+  }, [from, live.rows, now, radiusKm]);
+
+  return { passengers, error: live.error };
 }
 
 /** Haydovchi uchun radius ichidagi ochiq buyurtmalar (olib ketish nuqtasigacha masofa bo'yicha). */

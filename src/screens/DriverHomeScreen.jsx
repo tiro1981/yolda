@@ -1,12 +1,11 @@
 // Haydovchi "Asosiy" bo'limi: faol rejim, faollik vaqti, oxirgi yangilanish, e'lonlar, yo'nalish va mini xarita.
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Pencil, Route as RouteIcon, X } from 'lucide-react';
+import { ChevronRight, Gauge, Maximize2, Pencil, Route as RouteIcon, X } from 'lucide-react';
 import AppMap from '../components/AppMap.jsx';
 import { RideMeta, RouteBlock } from '../components/bits.jsx';
 import {
   AccentCtaCard,
-  AvatarCircle,
   Card,
   ConfirmDialog,
   PillButton,
@@ -16,7 +15,9 @@ import { MapConfig, RidesConfig } from '../config.js';
 import { useMyRides } from '../hooks/data.js';
 import { useNow } from '../hooks/useNow.js';
 import { cancelRide, setDriverRoute } from '../lib/api.js';
-import { agoShort, duration, routeSummary } from '../lib/format.js';
+import { agoShort, duration, priceSum, routeSummary } from '../lib/format.js';
+import { tripFare, tripKm } from '../lib/meter.js';
+import { useMeter } from '../state/meter.jsx';
 import { usePresence } from '../state/presence.jsx';
 import { useSession } from '../state/session.jsx';
 import { useToast } from '../state/toast.jsx';
@@ -66,6 +67,28 @@ function StatsRow({ presence }) {
         </div>
       </Card>
     </div>
+  );
+}
+
+/** Taksometrga kirish; safar ketayotgan bo'lsa joriy masofa va narx ko'rinadi. */
+function MeterCard() {
+  const navigate = useNavigate();
+  const { trip, running } = useMeter();
+  return (
+    <Card tone="dark" onClick={() => navigate('/driver/meter')}>
+      <div className="row gap-sm">
+        <Gauge size={24} className="text-accent" />
+        <div className="grow">
+          <div className="section on-dark">{S.meterTitle}</div>
+          <span className={`caption${running ? ' text-accent' : ''}`}>
+            {running
+              ? `${tripKm(trip).toFixed(2)} ${S.kmShort} · ${priceSum(tripFare(trip))}`
+              : S.meterCardHint}
+          </span>
+        </div>
+        <ChevronRight size={22} className="muted" />
+      </div>
+    </Card>
   );
 }
 
@@ -197,18 +220,10 @@ export default function DriverHomeScreen() {
 
   return (
     <main className="screen scroll pad stack-md">
-      <div className="row start">
-        <h1 className="greeting grow">
-          {S.driverHomeGreeting}
-          <br />
-          {profile?.name}
-        </h1>
-        <AvatarCircle name={profile?.name} onClick={() => navigate('/driver/account')} />
-      </div>
-      <div style={{ height: 8 }} />
       <StatusCard presence={presence} onToggle={toggle} />
       {presence.error && <p className="caption text-error">{presence.error.message || S.genericError}</p>}
       <StatsRow presence={presence} />
+      <MeterCard />
       <MyRidesSection />
       <RouteCard route={route} onEdit={() => navigate('/driver/route')} onDelete={deleteRoute} />
       <div className="mini-map">
@@ -224,6 +239,16 @@ export default function DriverHomeScreen() {
             ...(route?.to ? [{ id: 'to', position: route.to, kind: 'finish' }] : []),
           ]}
         />
+        <button
+          type="button"
+          className="mini-map__open"
+          onClick={() => navigate('/driver/map')}
+          aria-label={S.mapOpen}
+        >
+          <span>
+            <Maximize2 size={18} />
+          </span>
+        </button>
       </div>
       <p className="caption">{S.backgroundHint}</p>
     </main>
